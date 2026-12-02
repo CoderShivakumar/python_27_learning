@@ -1,0 +1,43 @@
+Remove duplicates
+numbers = [1, 2, 3, 2, 4, 1, 5]
+new_list = []
+
+for a in numbers:
+    if a not in new_list:
+        new_list.append(a)
+
+print(new_list)
+
+Student Marks Analysis
+students = [
+    ("Arun", 85),
+    ("Bala", 92),
+    ("Charan", 78),
+    ("David", 92),
+    ("Elan", 65)
+]
+
+highest_mark = 0
+student = ""
+total = 0
+above_80 = 0
+real_toppers = []
+
+for a, b in students:
+    total += b
+
+    if b > highest_mark:
+        highest_mark = b
+        real_toppers.clear()
+        real_toppers.append(a)
+
+    elif b == highest_mark:
+        real_toppers.append(a)
+
+    if b > 80:
+        above_80 += 1
+
+print("The topper is: ", student)
+print("The average is: ", total / len(students))
+print("The students above 80 are: ", above_80)
+print(real_toppers)
