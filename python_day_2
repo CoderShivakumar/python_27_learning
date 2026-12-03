@@ -1,0 +1,134 @@
+Topics learned:
+- Dictionary creation and key-value pairs
+- Dictionary membership checking
+- Dictionary traversal using .items()
+- Set creation and update()
+- Set operations: intersection, difference, union
+- Combining dictionaries and sets
+Problem 1 – Student Marks Frequency
+Question: Given a list of marks, count how many times each mark appears using a dictionary.
+
+Input:
+marks = [85, 90, 85, 75, 90, 85, 70]
+
+
+
+Your first attempt
+marks = [85, 90, 85, 75, 90, 85, 70]values = dict()for a in marks:    values[a] = values[a] + 1print(values)
+
+
+
+Mistake: You tried accessing values[a] before the key existed. This caused a KeyError.
+
+Hint given: Check whether the key exists using the in operator.
+Your second attempt
+marks = [85, 90, 85, 75, 90, 85, 70]values = dict()for a in marks:    if values.keys() not in a:        values[a] = 0    else:        values[a] = values[a] + 1print(values)
+
+
+
+Mistake: Incorrect membership checking. values.keys() returns the dictionary's keys, while a is an integer.
+
+Hint given: Use a in values to check whether a key exists.
+Your third attempt
+marks = [85, 90, 85, 75, 90, 85, 70]values = dict()for a in marks:    if a in values:        values[a] = values[a] + 1    else:        values[a] = 0print(values)
+
+
+
+Mistake: First occurrence was initialized to 0 instead of 1.
+
+Hint given: First occurrence means the count is already one.
+Final corrected code
+marks = [85, 90, 85, 75, 90, 85, 70]values = dict()for a in marks:    if a in values:        values[a] = values[a] + 1    else:        values[a] = 1print(values)
+
+
+
+Expected output:
+{85: 3, 90: 2, 75: 1, 70: 1}
+
+
+
+What you learned: a in values checks whether a dictionary key exists. You don't need .keys().
+
+Problem 2 – Common Elements Between Two Lists
+Question: Find common elements between two lists without duplicates.
+
+Input:
+list1 = [10, 20, 30, 40, 50, 20]list2 = [30, 40, 60, 70, 30]
+
+
+
+Your original attempt
+list1 = [10, 20, 30, 40, 50, 20]list2 = [30, 40, 60, 70, 30]set1 = set()set2 = set()set1.update(list1)set2.update(list2)print(set1)print(set2)# time for intersectionprint("The intersected set:", set1-set2)
+
+
+
+Mistake: You used set difference (-) instead of intersection.
+
+Hint given: Understand the difference between -, &, | and ^.
+Final corrected code
+list1 = [10, 20, 30, 40, 50, 20]list2 = [30, 40, 60, 70, 30]set1 = set()set2 = set()set1.update(list1)set2.update(list2)print(set1)print(set2)# time for intersectionprint("The intersected set:", set1 & set2)
+
+
+
+Expected output:
+{40, 30}
+
+
+
+Concepts learned
+Operator	Operation
+A & B	Intersection
+A - B	Difference
+A \| B	Union
+A ^ B	Symmetric difference
+
+What you learned: set.update() adds elements from an iterable, automatically eliminating duplicates.
+
+Problem 3 – Student Course Registration
+Question: Given student names and their registered courses, perform the following:
+1. Find total unique courses.
+2. Display all unique course names.
+3. Count Python registrations.
+4. Find students registered for SQL.
+Input
+students = {    "Arun": ["Python", "Java", "SQL"],    "Bala": ["Python", "C++"],    "Charan": ["Java", "SQL"],    "David": ["Python", "SQL"]}
+
+
+
+Your first attempt
+sql_students = set()subject_courses = set()python_count = 0for student, values in students.items():    subject_courses.update(values)for student, values in students.items():    if values == "Python":        python_count = python_count + 1    if values == "SQL":        sql_students.add(student)print("The total number of unique courses", len(subject_courses))print("The unique courses are:", subject_courses)print("The python count are:", python_count)print("The students registered for SQL:", sql_students)
+
+
+
+Mistake: You compared an entire list with a string.
+
+For example:
+values = ["Python", "Java", "SQL"]
+
+
+
+Comparing this list with "Python" will always return False.
+
+Hint given: Use the in operator to check whether a particular course exists inside the list.
+Final corrected code
+students = {    "Arun": ["Python", "Java", "SQL"],    "Bala": ["Python", "C++"],    "Charan": ["Java", "SQL"],    "David": ["Python", "SQL"]}"""1. Find the total number of unique courses.2. Display all unique course names.3. Count how many students registered for Python.4. Find students who registered for SQL."""sql_students = set()subject_courses = set()python_count = 0for student, values in students.items():    subject_courses.update(values)for student, values in students.items():    # subject_courses.update(values)    if "Python" in values:        python_count = python_count + 1    if "SQL" in values:        sql_students.add(student)print("The total number of unique courses", len(subject_courses))print("The unique courses are:", subject_courses)print("The python count are:", python_count)print("The students registered for SQL:", sql_students)
+
+
+
+Expected output:
+The total number of unique courses 4
+The unique courses are: {'Python', 'Java', 'SQL', 'C++'}
+The python count are: 3
+The students registered for SQL: {'Arun', 'Charan', 'David'}
+
+
+What you learned: Dictionary traversal with .items(), nested list membership checking, set accumulation and student counting.
+
+Overall mistake analysis
+These are the mistakes worth remembering from today's practice.
+Mistake	What you learned
+Accessing a nonexistent dictionary key	Check membership before accessing
+Incorrect use of .keys()	Use key in dictionary
+Initializing frequency to zero	First occurrence starts at one
+Using - instead of &	Understand set operators
+Comparing a list with a string	Use membership checking with in
